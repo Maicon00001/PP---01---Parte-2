@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz de Processo Penal (Questões 51-100)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .justificativa {
+            display: none;
+            transition: all 0.3s ease-in-out;
+        }
+        .correct {
+            border-left: 4px solid #22c55e; /* green-500 */
+        }
+        .incorrect {
+            border-left: 4px solid #ef4444; /* red-500 */
+        }
+        .unanswered {
+            border-left: 4px solid #eab308; /* yellow-500 */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-900">Quiz de Processo Penal</h1>
+            <p class="mt-2 text-lg text-gray-600">Questões 51 a 100 - Estilo Vunesp (Escrevente TJ-SP)</p>
+        </header>
+
+        <main id="quiz-container" class="space-y-6">
+            <!-- As questões serão inseridas aqui via JavaScript -->
+        </main>
+
+        <footer class="mt-10 text-center">
+            <button id="check-answers-btn" class="bg-blue-600 text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-blue-700 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                Verificar Respostas
+            </button>
+            <div id="score-container" class="mt-6 text-2xl font-bold text-gray-900"></div>
+        </footer>
+    </div>
+
+    <script>
+        const quizData = [
+            // Seção C: Do Processo Comum e da Instrução Criminal
+            {
+                "question": "51. O procedimento comum será ordinário quando tiver por objeto crime cuja sanção máxima cominada for:",
+                "options": {
+                    "A": "igual ou superior a 4 anos de pena privativa de liberdade.",
+                    "B": "inferior a 4 anos de pena privativa de liberdade.",
+                    "C": "igual ou superior a 2 anos de pena privativa de liberdade.",
+                    "D": "inferior a 2 anos de pena privativa de liberdade.",
+                    "E": "qualquer pena, desde que não seja crime doloso contra a vida."
+                },
+                "answer": "A",
+                "justification": "O critério para definir o rito ordinário é a gravidade do crime, medida pela pena máxima em abstrato. A lei estabelece que o rito ordinário se aplica aos crimes com pena máxima igual ou superior a 4 anos.",
+                "legal": "Art. 394, § 1º, I, do CPP.",
+                "transcription": "Art. 394. [...] § 1º O procedimento comum será ordinário, sumário ou sumaríssimo: I - ordinário, quando tiver por objeto crime cuja sanção máxima cominada for igual ou superior a 4 anos de pena privativa de liberdade;"
+            },
+            {
+                "question": "52. Para as infrações penais de menor potencial ofensivo, que são as contravenções penais e os crimes a que a lei comine pena máxima não superior a 2 anos, o procedimento comum a ser adotado é o:",
+                "options": {
+                    "A": "ordinário.",
+                    "B": "sumário.",
+                    "C": "sumaríssimo.",
+                    "D": "especial.",
+                    "E": "comum, rito especial do júri."
+                },
+                "answer": "C",
+                "justification": "O procedimento sumaríssimo é regido pela Lei nº 9.099/95 e se destina às infrações de menor potencial ofensivo, definidas como as contravenções penais e os crimes com pena máxima de até 2 anos.",
+                "legal": "Art. 394, § 1º, III, do CPP, e Art. 61 da Lei 9.099/95.",
+                "transcription": "Art. 394. [...] § 1º [...] III - sumaríssimo, para as infrações penais de menor potencial ofensivo, na forma da lei."
+            },
+            {
+                "question": "53. O procedimento comum será sumário quando tiver por objeto crime cuja sanção máxima cominada seja:",
+                "options": {
+                    "A": "igual ou superior a 4 anos de pena privativa de liberdade.",
+                    "B": "inferior a 4 anos de pena privativa de liberdade.",
+                    "C": "superior a 2 anos e inferior a 4 anos de pena privativa de liberdade.",
+                    "D": "igual a 2 anos de pena privativa de liberdade.",
+                    "E": "qualquer crime afiançável."
+                },
+                "answer": "B",
+                "justification": "O procedimento sumário é o rito intermediário, aplicável aos crimes cuja pena máxima seja inferior a 4 anos, mas que não se enquadrem como infrações de menor potencial ofensivo (ou seja, com pena máxima superior a 2 anos e inferior a 4 anos).",
+                "legal": "Art. 394, § 1º, II, do CPP.",
+                "transcription": "Art. 394. [...] § 1º [...] II - sumário, quando tiver por objeto crime cuja sanção máxima cominada seja inferior a 4 anos de pena privativa de liberdade;"
+            },
+            {
+                "question": "54. As disposições do procedimento ordinário aplicam-se subsidiariamente aos procedimentos:",
+                "options": {
+                    "A": "especial, sumário e sumaríssimo.",
+                    "B": "apenas ao procedimento sumário.",
+                    "C": "apenas aos procedimentos especiais não regulados no CPP.",
+                    "D": "apenas ao procedimento do Tribunal do Júri.",
+                    "E": "apenas ao procedimento sumaríssimo."
+                },
+                "answer": "A",
+                "justification": "O procedimento ordinário é o mais completo e detalhado. Por isso, a lei estabelece que suas regras servem de base e são aplicadas de forma subsidiária aos demais procedimentos (especial, sumário e sumaríssimo) naquilo que não for incompatível ou não tiver regra própria.",
+                "legal": "Art. 394, § 5º, do CPP.",
+                "transcription": "Art. 394. [...] § 5º Aplicam-se subsidiariamente aos procedimentos especial, sumário e sumaríssimo as disposições do procedimento ordinário."
+            },
+            {
+                "question": "55. Terão prioridade de tramitação em todas as instâncias os processos que apurem a prática de:",
+                "options": {
+                    "A": "crimes contra a administração pública.",
+                    "B": "crimes eleitorais.",
+                    "C": "crime hediondo ou violência contra a mulher.",
+                    "D": "crimes cometidos por funcionários públicos.",
+                    "E": "crimes com repercussão na mídia."
+                },
+                "answer": "C",
+                "justification": "O legislador, visando dar uma resposta mais célere a crimes de grande gravidade ou relevância social, estabeleceu prioridade de tramitação para os processos que apuram crimes hediondos e os praticados no contexto de violência contra a mulher.",
+                "legal": "Art. 394-A do CPP.",
+                "transcription": "Art. 394-A. Os processos que apurem a prática de crime hediondo ou violência contra a mulher terão prioridade de tramitação em todas as instâncias."
+            },
+            {
+                "question": "56. A denúncia ou queixa será rejeitada quando, entre outros motivos:",
+                "options": {
+                    "A": "o fato narrado evidentemente não constituir crime.",
+                    "B": "for manifestamente inepta.",
+                    "C": "estiver extinta a punibilidade do agente.",
+                    "D": "houver manifesta causa excludente da ilicitude do fato.",
+                    "E": "houver manifesta causa excludente da culpabilidade do agente."
+                },
+                "answer": "B",
+                "justification": "A rejeição da denúncia ou queixa é um juízo de admissibilidade preliminar. Uma das causas para a rejeição é a inépcia da peça acusatória, ou seja, quando ela não preenche os requisitos legais, impedindo o exercício da defesa. As outras alternativas (C, D e E) são hipóteses de absolvição sumária (Art. 397).",
+                "legal": "Art. 395, I, do CPP.",
+                "transcription": "Art. 395. A denúncia ou queixa será rejeitada quando: I - for manifestamente inepta;"
+            },
+            {
+                "question": "57. Nos procedimentos ordinário e sumário, oferecida a denúncia ou queixa e não sendo caso de rejeição liminar, o juiz a receberá e ordenará a citação do acusado para responder à acusação, por escrito, no prazo de:",
+                "options": {
+                    "A": "5 dias.",
+                    "B": "10 dias.",
+                    "C": "15 dias.",
+                    "D": "3 dias.",
+                    "E": "48 horas."
+                },
+                "answer": "B",
+                "justification": "Após o recebimento da peça acusatória, o réu é citado para apresentar sua defesa inicial, chamada de resposta à acusação. O prazo legal para essa manifestação é de 10 dias.",
+                "legal": "Art. 396 do CPP.",
+                "transcription": "Art. 396. Nos procedimentos ordinário e sumário, oferecida a denúncia ou queixa, o juiz, se não a rejeitar liminarmente, recebê-la-á e ordenará a citação do acusado para responder à acusação, por escrito, no prazo de 10 dias."
+            },
+            {
+                "question": "58. No caso de citação por edital, o prazo para a defesa começará a fluir a partir:",
+                "options": {
+                    "A": "da data de publicação do edital.",
+                    "B": "do término do prazo do edital.",
+                    "C": "do comparecimento pessoal do acusado ou do defensor constituído.",
+                    "D": "da nomeação de um defensor dativo pelo juiz.",
+                    "E": "da juntada do edital aos autos do processo."
+                },
+                "answer": "C",
+                "justification": "Na citação por edital, que é ficta, o prazo para a defesa não começa a correr automaticamente. Para garantir a efetividade da defesa, a lei determina que o prazo só se inicie quando o acusado comparece pessoalmente ao processo ou quando um advogado por ele constituído se apresenta nos autos.",
+                "legal": "Art. 396, parágrafo único, do CPP.",
+                "transcription": "Art. 396. [...] Parágrafo único. No caso de citação por edital, o prazo para a defesa começará a fluir a partir do comparecimento pessoal do acusado ou do defensor constituído."
+            },
+            {
+                "question": "59. Na resposta à acusação, o acusado poderá, entre outras coisas:",
+                "options": {
+                    "A": "requerer a absolvição sumária, apenas.",
+                    "B": "arrolar testemunhas, mas não poderá arguir preliminares.",
+                    "C": "oferecer documentos, mas não poderá especificar provas.",
+                    "D": "arguir preliminares, alegar tudo o que interesse à sua defesa, oferecer documentos e arrolar testemunhas.",
+                    "E": "apenas negar a acusação de forma genérica."
+                },
+                "answer": "D",
+                "justification": "A resposta à acusação é a primeira grande oportunidade de defesa no processo. Nela, o acusado pode e deve apresentar toda a matéria de defesa, tanto processual (preliminares) quanto de mérito, além de indicar as provas que pretende produzir, incluindo o rol de testemunhas.",
+                "legal": "Art. 396-A do CPP.",
+                "transcription": "Art. 396-A. Na resposta, o acusado poderá arguir preliminares e alegar tudo o que interesse à sua defesa, oferecer documentos e justificações, especificar as provas pretendidas e arrolar testemunhas [...]"
+            },
+            {
+                "question": "60. Se o acusado, citado, não constituir defensor e não apresentar resposta no prazo legal, o juiz:",
+                "options": {
+                    "A": "decretará a sua revelia e prosseguirá com o processo.",
+                    "B": "nomeará defensor para oferecê-la, concedendo-lhe vista dos autos por 10 dias.",
+                    "C": "suspenderá o processo até que o acusado constitua um advogado.",
+                    "D": "proferirá sentença de condenação com base na acusação.",
+                    "E": "rejeitará a denúncia por falta de defesa."
+                },
+                "answer": "B",
+                "justification": "O direito à defesa técnica é indisponível. Se o réu, mesmo citado, permanece inerte e não constitui advogado, o juiz não pode deixar o processo sem defesa. Ele deve nomear um defensor (público ou dativo) e conceder-lhe o mesmo prazo de 10 dias para apresentar a resposta.",
+                "legal": "Art. 396-A, § 2º, do CPP.",
+                "transcription": "Art. 396-A. [...] § 2º Não apresentada a resposta no prazo legal, ou se o acusado, citado, não constituir defensor, o juiz nomeará defensor para oferecê-la, concedendo-lhe vista dos autos por 10 dias."
+            },
+            {
+                "question": "61. Após o cumprimento do disposto no Art. 396-A do CPP (apresentação da resposta à acusação), o juiz deverá absolver sumariamente o acusado quando verificar que:",
+                "options": {
+                    "A": "falta justa causa para o exercício da ação penal.",
+                    "B": "a denúncia é manifestamente inepta.",
+                    "C": "o fato narrado evidentemente não constitui crime.",
+                    "D": "falta condição para o exercício da ação penal.",
+                    "E": "falta pressuposto processual."
+                },
+                "answer": "C",
+                "justification": "A absolvição sumária ocorre após a resposta da defesa. Uma de suas hipóteses é a verificação de que o fato descrito na acusação, mesmo que provado, não se amolda a nenhuma figura típica penal, ou seja, não constitui crime. As alternativas A, B e D são causas de rejeição da denúncia (Art. 395).",
+                "legal": "Art. 397, III, do CPP.",
+                "transcription": "Art. 397. Após o cumprimento do disposto no art. 396-A [...] o juiz deverá absolver sumariamente o acusado quando verificar: [...] III - que o fato narrado evidentemente não constitui crime;"
+            },
+            {
+                "question": "62. Uma das hipóteses de absolvição sumária é a existência manifesta de causa excludente da culpabilidade do agente, salvo:",
+                "options": {
+                    "A": "coação moral irresistível.",
+                    "B": "obediência hierárquica.",
+                    "C": "inimputabilidade.",
+                    "D": "erro de proibição.",
+                    "E": "estado de necessidade exculpante."
+                },
+                "answer": "C",
+                "justification": "A lei permite a absolvição sumária quando há prova manifesta de uma causa que exclui a culpabilidade do agente. No entanto, faz uma ressalva expressa para a inimputabilidade por doença mental (Art. 26 do CP), pois, nesse caso, o processo deve prosseguir para eventual aplicação de medida de segurança, o que não ocorreria na absolvição sumária simples.",
+                "legal": "Art. 397, II, do CPP.",
+                "transcription": "Art. 397. [...] o juiz deverá absolver sumariamente o acusado quando verificar: [...] II - a existência manifesta de causa excludente da culpabilidade do agente, salvo inimputabilidade;"
+            },
+            {
+                "question": "63. Recebida a denúncia ou queixa e não sendo caso de absolvição sumária, o juiz designará dia e hora para a audiência de instrução e julgamento no procedimento ordinário, a ser realizada no prazo máximo de:",
+                "options": {
+                    "A": "30 dias.",
+                    "B": "45 dias.",
+                    "C": "60 dias.",
+                    "D": "90 dias.",
+                    "E": "120 dias."
+                },
+                "answer": "C",
+                "justification": "O procedimento ordinário possui prazos definidos para garantir a celeridade processual. O prazo máximo entre a decisão que designa a audiência e a sua efetiva realização é de 60 dias.",
+                "legal": "Art. 400 do CPP.",
+                "transcription": "Art. 400. Na audiência de instrução e julgamento, a ser realizada no prazo máximo de 60 dias [...]"
+            },
+            {
+                "question": "64. Na audiência de instrução e julgamento do procedimento ordinário, o último ato, antes das alegações finais, será:",
+                "options": {
+                    "A": "a tomada de declarações do ofendido.",
+                    "B": "a inquirição das testemunhas de acusação.",
+                    "C": "a inquirição das testemunhas de defesa.",
+                    "D": "o interrogatório do acusado.",
+                    "E": "os esclarecimentos dos peritos."
+                },
+                "answer": "D",
+                "justification": "A ordem dos atos na audiência de instrução é estritamente definida por lei. O interrogatório do acusado é o último ato da instrução probatória, realizado após a oitiva do ofendido e de todas as testemunhas, garantindo que o réu possa se defender ciente de todas as provas produzidas contra si.",
+                "legal": "Art. 400 do CPP.",
+                "transcription": "Art. 400. Na audiência de instrução e julgamento [...] proceder-se-á à tomada de declarações do ofendido, à inquirição das testemunhas arroladas pela acusação e pela defesa, nesta ordem [...] interrogando-se, em seguida, o acusado."
+            },
+            {
+                "question": "65. No procedimento ordinário, na instrução, poderão ser inquiridas até:",
+                "options": {
+                    "A": "5 testemunhas arroladas pela acusação e 5 pela defesa.",
+                    "B": "8 testemunhas arroladas pela acusação e 8 pela defesa.",
+                    "C": "3 testemunhas arroladas pela acusação e 3 pela defesa.",
+                    "D": "10 testemunhas no total, divididas entre as partes.",
+                    "E": "um número ilimitado de testemunhas, a critério do juiz."
+                },
+                "answer": "B",
+                "justification": "O Código de Processo Penal estabelece um limite para o número de testemunhas que cada parte pode arrolar no procedimento ordinário, fixando-o em 8 para a acusação e 8 para a defesa.",
+                "legal": "Art. 401 do CPP.",
+                "transcription": "Art. 401. Na instrução poderão ser inquiridas até 8 (oito) testemunhas arroladas pela acusação e 8 (oito) pela defesa."
+            },
+            {
+                "question": "66. No número de testemunhas previsto no Art. 401 do CPP não se compreendem as:",
+                "options": {
+                    "A": "que forem parentes das partes.",
+                    "B": "que forem funcionários públicos.",
+                    "C": "que não prestem compromisso e as referidas.",
+                    "D": "que forem arroladas pelo assistente de acusação.",
+                    "E": "que forem ouvidas por carta precatória."
+                },
+                "answer": "C",
+                "justification": "A lei excepciona do cômputo do limite de 8 testemunhas aquelas que, por lei, não prestam compromisso de dizer a verdade (como parentes próximos) e as testemunhas 'referidas', que são aquelas mencionadas durante o depoimento de outras testemunhas e cujo depoimento o juiz considera relevante.",
+                "legal": "Art. 401, § 1º, do CPP.",
+                "transcription": "Art. 401. [...] § 1º Nesse número não se compreendem as que não prestem compromisso e as referidas."
+            },
+            {
+                "question": "67. Não havendo requerimento de diligências ao final da audiência, ou sendo este indeferido, serão oferecidas alegações finais orais por:",
+                "options": {
+                    "A": "15 minutos para acusação e defesa, improrrogáveis.",
+                    "B": "20 minutos, respectivamente, pela acusação e pela defesa, prorrogáveis por mais 10.",
+                    "C": "30 minutos para cada parte, sem prorrogação.",
+                    "D": "10 minutos para acusação e 20 para a defesa.",
+                    "E": "um prazo definido pelo juiz, conforme a complexidade do caso."
+                },
+                "answer": "B",
+                "justification": "As alegações finais, como regra, são orais. A lei fixa o tempo de 20 minutos para a acusação e, em seguida, 20 minutos para a defesa, permitindo uma prorrogação de mais 10 minutos para cada uma, a critério do juiz.",
+                "legal": "Art. 403 do CPP.",
+                "transcription": "Art. 403. Não havendo requerimento de diligências, ou sendo indeferido, serão oferecidas alegações finais orais por 20 minutos, respectivamente, pela acusação e pela defesa, prorrogáveis por mais 10, proferindo o juiz, a seguir, sentença."
+            },
+            {
+                "question": "68. Se houver assistente do Ministério Público e ele se manifestar nas alegações finais orais, ele terá o prazo de 10 minutos, e o tempo de manifestação da defesa será:",
+                "options": {
+                    "A": "reduzido em 10 minutos.",
+                    "B": "mantido em 20 minutos, prorrogáveis por mais 10.",
+                    "C": "prorrogado por igual período, ou seja, mais 10 minutos.",
+                    "D": "definido pelo juiz, de forma equânime.",
+                    "E": "dividido com o Ministério Público."
+                },
+                "answer": "C",
+                "justification": "Para manter o equilíbrio entre as partes (paridade de armas), a lei prevê que, se o assistente de acusação usar seu tempo de 10 minutos para falar, a defesa terá seu tempo acrescido de igual período, garantindo o contraditório.",
+                "legal": "Art. 403, § 2º, do CPP.",
+                "transcription": "Art. 403. [...] § 2º Ao assistente do Ministério Público, após a manifestação desse, serão concedidos 10 minutos, prorrogando-se por igual período o tempo de manifestação da defesa."
+            },
+            {
+                "question": "69. O juiz poderá, considerada a complexidade do caso ou o número de acusados, conceder às partes o prazo de 5 dias sucessivamente para a apresentação de memoriais. Nesse caso, o juiz terá o prazo de:",
+                "options": {
+                    "A": "5 dias para proferir a sentença.",
+                    "B": "10 dias para proferir a sentença.",
+                    "C": "24 horas para proferir a sentença.",
+                    "D": "48 horas para proferir a sentença.",
+                    "E": "15 dias para proferir a sentença."
+                },
+                "answer": "B",
+                "justification": "A substituição das alegações orais por memoriais escritos é uma exceção. Quando isso ocorre, o juiz, após receber as peças da acusação e da defesa, terá o prazo de 10 dias para proferir sua sentença.",
+                "legal": "Art. 403, § 3º, do CPP.",
+                "transcription": "Art. 403. [...] § 3º O juiz poderá, considerada a complexidade do caso ou o número de acusados, conceder às partes o prazo de 5 dias sucessivamente para a apresentação de memoriais. Nesse caso, terá o prazo de 10 dias para proferir a sentença."
+            },
+            {
+                "question": "70. O registro dos depoimentos em audiência, sempre que possível, será feito por meios ou recursos de gravação, inclusive audiovisual. Nesse caso, será encaminhado às partes cópia do registro original:",
+                "options": {
+                    "A": "com a necessidade de transcrição para validade do ato.",
+                    "B": "sem necessidade de transcrição.",
+                    "C": "apenas se houver requerimento expresso e pagamento de custas.",
+                    "D": "após o trânsito em julgado da sentença.",
+                    "E": "que deverá ser devolvida ao cartório em 48 horas."
+                },
+                "answer": "B",
+                "justification": "A gravação audiovisual visa maior fidelidade e celeridade. A lei dispensa a necessidade de transcrição do conteúdo gravado, sendo a cópia da mídia suficiente para as partes terem acesso à prova.",
+                "legal": "Art. 405, § 2º, do CPP.",
+                "transcription": "Art. 405. [...] § 2º No caso de registro por meio audiovisual, será encaminhado às partes cópia do registro original, sem necessidade de transcrição."
+            },
+            // Seção D: Do Procedimento do Tribunal do Júri
+            {
+                "question": "71. No procedimento relativo aos processos da competência do Tribunal do Júri, o juiz, ao receber a denúncia ou a queixa, ordenará a citação do acusado para responder à acusação, por escrito, no prazo de:",
+                "options": {
+                    "A": "5 dias.",
+                    "B": "10 dias.",
+                    "C": "15 dias.",
+                    "D": "3 dias.",
+                    "E": "20 dias."
+                },
+                "answer": "B",
+                "justification": "O rito do júri, em sua primeira fase, segue uma sistemática semelhante à do rito ordinário no que tange à defesa inicial. Assim, o prazo para o acusado apresentar sua resposta escrita à acusação também é de 10 dias.",
+                "legal": "Art. 406 do CPP.",
+                "transcription": "Art. 406. O juiz, ao receber a denúncia ou a queixa, ordenará a citação do acusado para responder a acusação, por escrito, no prazo de 10 dias."
+            },
+            {
+                "question": "72. Na primeira fase do procedimento do júri, a acusação deverá arrolar testemunhas na denúncia ou na queixa, até o máximo de:",
+                "options": {
+                    "A": "3.",
+                    "B": "5.",
+                    "C": "8.",
+                    "D": "10.",
+                    "E": "6."
+                },
+                "answer": "C",
+                "justification": "Na primeira fase do procedimento do júri (instrução preliminar), a lei permite que tanto a acusação quanto a defesa arrolem um número maior de testemunhas, fixando o limite máximo em 8 para cada parte.",
+                "legal": "Art. 406, §§ 2º e 3º, do CPP.",
+                "transcription": "Art. 406. [...] § 2º A acusação deverá arrolar testemunhas, até o máximo de 8, na denúncia ou na queixa. § 3º Na resposta, o acusado poderá: [...] arrolar testemunhas, até o máximo de 8 [...]"
+            },
+            {
+                "question": "73. Apresentada a defesa na primeira fase do procedimento do júri, o juiz ouvirá o Ministério Público ou o querelante sobre preliminares e documentos, no prazo de:",
+                "options": {
+                    "A": "2 dias.",
+                    "B": "3 dias.",
+                    "C": "5 dias.",
+                    "D": "10 dias.",
+                    "E": "48 horas."
+                },
+                "answer": "C",
+                "justification": "Após a apresentação da resposta à acusação, se a defesa juntar documentos ou arguir preliminares, o juiz deve abrir vista ao Ministério Público (ou querelante) para que se manifeste sobre eles, garantindo o contraditório. O prazo para essa manifestação é de 5 dias.",
+                "legal": "Art. 409 do CPP.",
+                "transcription": "Art. 409. Apresentada a defesa, o juiz ouvirá em 5 dias o Ministério Público ou o querelante sobre preliminares e documentos."
+            },
+            {
+                "question": "74. Na audiência de instrução da primeira fase do júri, as alegações serão orais, concedendo-se a palavra, respectivamente, à acusação e à defesa, pelo prazo de:",
+                "options": {
+                    "A": "15 minutos, prorrogáveis por mais 5.",
+                    "B": "20 minutos, prorrogáveis por mais 10.",
+                    "C": "30 minutos, improrrogáveis.",
+                    "D": "10 minutos, prorrogáveis por mais 10.",
+                    "E": "25 minutos, sem prorrogação."
+                },
+                "answer": "B",
+                "justification": "As alegações finais na primeira fase do júri, chamadas de debates orais, seguem a mesma regra de tempo do procedimento ordinário: 20 minutos para cada parte, com a possibilidade de prorrogação por mais 10 minutos.",
+                "legal": "Art. 411, § 4º, do CPP.",
+                "transcription": "Art. 411. [...] § 4º As alegações serão orais, concedendo-se a palavra, respectivamente, à acusação e à defesa, pelo prazo de 20 minutos, prorrogáveis por mais 10."
+            },
+            {
+                "question": "75. O procedimento da primeira fase do júri (instrução preliminar) será concluído no prazo máximo de:",
+                "options": {
+                    "A": "30 dias.",
+                    "B": "60 dias.",
+                    "C": "90 dias.",
+                    "D": "120 dias.",
+                    "E": "180 dias."
+                },
+                "answer": "C",
+                "justification": "O legislador estabeleceu um prazo máximo para a conclusão da primeira fase do procedimento do júri (sumário da culpa), fixando-o em 90 dias, visando garantir a razoável duração do processo.",
+                "legal": "Art. 412 do CPP.",
+                "transcription": "Art. 412. O procedimento será concluído no prazo máximo de 90 dias."
+            },
+            {
+                "question": "76. O juiz, fundamentadamente, pronunciará o acusado se convencido da:",
+                "options": {
+                    "A": "certeza da autoria e da materialidade do fato.",
+                    "B": "materialidade do fato e da existência de indícios suficientes de autoria ou de participação.",
+                    "C": "probabilidade da autoria, ainda que a materialidade seja duvidosa.",
+                    "D": "materialidade do fato, sendo a autoria presumida pela gravidade do crime.",
+                    "E": "existência de justa causa e da ausência de excludentes de ilicitude."
+                },
+                "answer": "B",
+                "justification": "A decisão de pronúncia não exige um juízo de certeza, mas sim de probabilidade. Para que o réu seja levado a julgamento pelo júri, basta que o juiz se convença da existência do crime (materialidade) e de que há indícios suficientes de que o réu foi o autor ou partícipe.",
+                "legal": "Art. 413 do CPP.",
+                "transcription": "Art. 413. O juiz, fundamentadamente, pronunciará o acusado, se convencido da materialidade do fato e da existência de indícios suficientes de autoria ou de participação."
+            },
+            {
+                "question": "77. Não se convencendo da materialidade do fato ou da existência de indícios suficientes de autoria ou de participação, o juiz, fundamentadamente, deverá:",
+                "options": {
+                    "A": "absolver sumariamente o acusado.",
+                    "B": "desclassificar o crime para outro de competência do juiz singular.",
+                    "C": "impronunciar o acusado.",
+                    "D": "anular o processo desde o recebimento da denúncia.",
+                    "E": "suspender o processo até a produção de novas provas."
+                },
+                "answer": "C",
+                "justification": "A impronúncia é a decisão que ocorre quando, ao final da primeira fase, o juiz não encontra prova da existência do crime ou indícios suficientes de autoria. Nesse caso, ele não submete o réu ao júri, mas a decisão não faz coisa julgada material.",
+                "legal": "Art. 414 do CPP.",
+                "transcription": "Art. 414. Não se convencendo da materialidade do fato ou da existência de indícios suficientes de autoria ou de participação, o juiz, fundamentadamente, impronunciará o acusado."
+            },
+            {
+                "question": "78. Da decisão de impronúncia, enquanto não ocorrer a extinção da punibilidade, poderá ser formulada nova denúncia ou queixa se:",
+                "options": {
+                    "A": "o Ministério Público discordar da decisão.",
+                    "B": "houver prova nova.",
+                    "C": "a vítima ou seus familiares assim o requererem.",
+                    "D": "o juiz reconsiderar sua decisão.",
+                    "E": "o Tribunal de Justiça determinar o desarquivamento."
+                },
+                "answer": "B",
+                "justification": "A decisão de impronúncia não impede que o réu seja processado novamente pelo mesmo fato no futuro. Contudo, para que uma nova acusação seja admitida, é indispensável o surgimento de uma prova nova, que não existia ou não era conhecida à época do primeiro processo.",
+                "legal": "Art. 414, parágrafo único, do CPP.",
+                "transcription": "Art. 414. [...] Parágrafo único. Enquanto não ocorrer a extinção da punibilidade, poderá ser formulada nova denúncia ou queixa se houver prova nova."
+            },
+            {
+                "question": "79. O juiz, na primeira fase do júri, absolverá desde logo o acusado quando, entre outras hipóteses:",
+                "options": {
+                    "A": "houver dúvida sobre a existência de indícios de autoria.",
+                    "B": "a denúncia for manifestamente inepta.",
+                    "C": "provada a inexistência do fato.",
+                    "D": "faltar justa causa para a ação penal.",
+                    "E": "o acusado confessar o crime, mas alegar legítima defesa."
+                },
+                "answer": "C",
+                "justification": "A absolvição sumária no rito do júri é uma decisão de mérito que encerra o processo. Ela ocorre quando há prova cabal de uma das hipóteses do Art. 415, como a prova inequívoca de que o fato criminoso não existiu. As demais alternativas levariam à impronúncia ou à rejeição da denúncia.",
+                "legal": "Art. 415, I, do CPP.",
+                "transcription": "Art. 415. O juiz, fundamentadamente, absolverá desde logo o acusado, quando: I - provada a inexistência do fato;"
+            },
+            {
+                "question": "80. Contra a sentença de impronúncia ou de absolvição sumária proferida na primeira fase do procedimento do júri, caberá:",
+                "options": {
+                    "A": "recurso em sentido estrito.",
+                    "B": "apelação.",
+                    "C": "carta testemunhável.",
+                    "D": "embargos infringentes.",
+                    "E": "recurso especial."
+                },
+                "answer": "B",
+                "justification": "O Código de Processo Penal estabelece qual recurso é cabível para cada decisão. Contra as sentenças de impronúncia e de absolvição sumária, que são decisões terminativas de mérito, o recurso previsto é a apelação.",
+                "legal": "Art. 416 do CPP.",
+                "transcription": "Art. 416. Contra a sentença de impronúncia ou de absolvição sumária caberá apelação."
+            },
+            {
+                "question": "81. Quando o juiz, na primeira fase do júri, se convencer da existência de crime diverso dos dolosos contra a vida e não for competente para o julgamento, ele remeterá os autos ao juiz que o seja. Essa decisão é chamada de:",
+                "options": {
+                    "A": "pronúncia.",
+                    "B": "impronúncia.",
+                    "C": "absolvição sumária.",
+                    "D": "desclassificação.",
+                    "E": "declínio de competência."
+                },
+                "answer": "D",
+                "justification": "A desclassificação ocorre quando o juiz entende que o crime praticado não é doloso contra a vida (competência do júri), mas sim outro crime (por exemplo, lesão corporal seguida de morte). Nesse caso, ele desclassifica a conduta e envia o processo ao juiz competente.",
+                "legal": "Art. 419 do CPP.",
+                "transcription": "Art. 419. Quando o juiz se convencer, em discordância com a acusação, da existência de crime diverso dos referidos no § 1º do art. 74 deste Código e não for competente para o julgamento, remeterá os autos ao juiz que o seja."
+            },
+            {
+                "question": "82. A intimação da decisão de pronúncia será feita pessoalmente ao:",
+                "options": {
+                    "A": "defensor constituído e ao querelante.",
+                    "B": "acusado, ao defensor nomeado e ao Ministério Público.",
+                    "C": "apenas ao acusado e ao Ministério Público.",
+                    "D": "apenas ao defensor, seja ele constituído ou nomeado.",
+                    "E": "acusado solto que não for encontrado."
+                },
+                "answer": "B",
+                "justification": "A lei diferencia a forma de intimação da pronúncia conforme a parte. Para o acusado, o defensor nomeado (público ou dativo) e o Ministério Público, a intimação deve ser pessoal, dada a importância do ato. Para os demais, segue a regra da publicação.",
+                "legal": "Art. 420, I, do CPP.",
+                "transcription": "Art. 420. A intimação da decisão de pronúncia será feita: I - pessoalmente ao acusado, ao defensor nomeado e ao Ministério Público;"
+            },
+            {
+                "question": "83. Preclusa a decisão de pronúncia, os autos serão encaminhados ao juiz presidente do Tribunal do Júri, que determinará a intimação do Ministério Público e do defensor para, no prazo de 5 dias, apresentarem rol de testemunhas que irão depor em plenário, até o máximo de:",
+                "options": {
+                    "A": "8.",
+                    "B": "3.",
+                    "C": "10.",
+                    "D": "5.",
+                    "E": "6."
+                },
+                "answer": "D",
+                "justification": "Na fase de preparação para o julgamento em plenário, as partes são intimadas para indicar as provas que pretendem produzir na sessão. Nesse momento, o número de testemunhas que podem ser arroladas é menor do que na primeira fase, sendo o limite de 5 para cada parte.",
+                "legal": "Art. 422 do CPP.",
+                "transcription": "Art. 422. Ao receber os autos, o presidente do Tribunal do Júri determinará a intimação [...] para, no prazo de 5 dias, apresentarem rol de testemunhas que irão depor em plenário, até o máximo de 5 [...]"
+            },
+            {
+                "question": "84. Anualmente, serão alistados pelo presidente do Tribunal do Júri de 80 a 400 jurados nas comarcas:",
+                "options": {
+                    "A": "de mais de 1.000.000 de habitantes.",
+                    "B": "de mais de 100.000 habitantes.",
+                    "C": "de menor população.",
+                    "D": "que são capitais de estado, independentemente da população.",
+                    "E": "onde houver mais de um Tribunal do Júri."
+                },
+                "answer": "C",
+                "justification": "O número de jurados a serem alistados anualmente varia conforme a população da comarca. Para as comarcas de menor população, a lei estabelece uma faixa de 80 a 400 jurados.",
+                "legal": "Art. 425 do CPP.",
+                "transcription": "Art. 425. Anualmente, serão alistados pelo presidente do Tribunal do Júri [...] de 80 (oitenta) a 400 (quatrocentos) nas comarcas de menor população."
+            },
+            {
+                "question": "85. A lista geral dos jurados, com indicação das respectivas profissões, será publicada pela imprensa até o dia 10 de:",
+                "options": {
+                    "A": "setembro de cada ano.",
+                    "B": "outubro de cada ano.",
+                    "C": "novembro de cada ano.",
+                    "D": "dezembro de cada ano.",
+                    "E": "janeiro do ano da reunião."
+                },
+                "answer": "B",
+                "justification": "O processo de alistamento de jurados segue um cronograma legal. A publicação da lista geral provisória deve ocorrer até o dia 10 de outubro de cada ano.",
+                "legal": "Art. 426 do CPP.",
+                "transcription": "Art. 426. A lista geral dos jurados, com indicação das respectivas profissões, será publicada pela imprensa até o dia 10 de outubro de cada ano [...]"
+            },
+            {
+                "question": "86. O jurado que tiver integrado o Conselho de Sentença nos 12 meses que antecederem à publicação da lista geral:",
+                "options": {
+                    "A": "terá preferência para ser incluído na nova lista.",
+                    "B": "fica dela excluído.",
+                    "C": "poderá ser incluído, a critério do juiz presidente.",
+                    "D": "será incluído como suplente.",
+                    "E": "deverá requerer sua inclusão, se assim o desejar."
+                },
+                "answer": "B",
+                "justification": "Para garantir a renovação do corpo de jurados e a imparcialidade, a lei determina que aquele que já serviu no Conselho de Sentença no período de 12 meses anterior à publicação da nova lista geral fica automaticamente excluído dela.",
+                "legal": "Art. 426, § 4º, do CPP.",
+                "transcription": "Art. 426. [...] § 4º O jurado que tiver integrado o Conselho de Sentença nos 12 meses que antecederem à publicação da lista geral fica dela excluído."
+            },
+            {
+                "question": "87. O desaforamento do julgamento para outra comarca poderá ser determinado pelo Tribunal se, entre outros motivos:",
+                "options": {
+                    "A": "o réu for primário e de bons antecedentes.",
+                    "B": "a imprensa local der ampla cobertura ao caso.",
+                    "C": "houver dúvida sobre a imparcialidade do júri.",
+                    "D": "o crime tiver sido cometido com extrema violência.",
+                    "E": "a defesa e a acusação concordarem com a medida."
+                },
+                "answer": "C",
+                "justification": "O desaforamento é uma medida excepcional para transferir o julgamento para outra comarca. Uma de suas principais causas é a dúvida fundada sobre a imparcialidade do júri local, que pode estar contaminado por fatores externos, comprometendo a justiça da decisão.",
+                "legal": "Art. 427 do CPP.",
+                "transcription": "Art. 427. Se o interesse da ordem pública o reclamar ou houver dúvida sobre a imparcialidade do júri ou a segurança pessoal do acusado, o Tribunal [...] poderá determinar o desaforamento do julgamento [...]"
+            },
+            {
+                "question": "88. O desaforamento também poderá ser determinado em razão do comprovado excesso de serviço, se o julgamento não puder ser realizado no prazo de:",
+                "options": {
+                    "A": "3 meses, contado do trânsito em julgado da decisão de pronúncia.",
+                    "B": "6 meses, contado do trânsito em julgado da decisão de pronúncia.",
+                    "C": "1 ano, contado do recebimento da denúncia.",
+                    "D": "90 dias, contado da preclusão da pronúncia.",
+                    "E": "2 anos, contado da data do fato."
+                },
+                "answer": "B",
+                "justification": "O desaforamento também pode ser motivado pela demora excessiva no julgamento, causada pelo acúmulo de serviço no juízo de origem. O marco temporal para essa hipótese é a não realização do julgamento em 6 meses após a decisão de pronúncia se tornar definitiva.",
+                "legal": "Art. 428 do CPP.",
+                "transcription": "Art. 428. O desaforamento também poderá ser determinado, em razão do comprovado excesso de serviço [...] se o julgamento não puder ser realizado no prazo de 6 meses, contado do trânsito em julgado da decisão de pronúncia."
+            },
+            {
+                "question": "89. Na organização da pauta de julgamentos do Tribunal do Júri, terão preferência, salvo motivo relevante:",
+                "options": {
+                    "A": "os réus que confessaram o crime.",
+                    "B": "os processos mais antigos.",
+                    "C": "os acusados presos.",
+                    "D": "os crimes de maior repercussão social.",
+                    "E": "os réus que não apresentaram recurso da pronúncia."
+                },
+                "answer": "C",
+                "justification": "A lei estabelece uma ordem de preferência para os julgamentos em plenário. A primeira prioridade é dada aos acusados que estão presos, em respeito ao direito à liberdade e à necessidade de uma resolução mais célere para sua situação.",
+                "legal": "Art. 429, I, do CPP.",
+                "transcription": "Art. 429. Salvo motivo relevante que autorize alteração na ordem dos julgamentos, terão preferência: I - os acusados presos;"
+            },
+            {
+                "question": "90. O sorteio dos 25 jurados que atuarão na reunião periódica, presidido pelo juiz, far-se-á:",
+                "options": {
+                    "A": "a portas fechadas, para garantir o sigilo.",
+                    "B": "a portas abertas.",
+                    "C": "na presença obrigatória de todas as partes, sob pena de nulidade.",
+                    "D": "no dia da sessão de julgamento.",
+                    "E": "com a presença de, no mínimo, 15 jurados."
+                },
+                "answer": "B",
+                "justification": "Em observância ao princípio da publicidade dos atos processuais, o sorteio dos jurados que comporão a lista para a reunião periódica deve ser realizado a portas abertas, permitindo a fiscalização pelas partes e pela sociedade.",
+                "legal": "Art. 433 do CPP.",
+                "transcription": "Art. 433. O sorteio, presidido pelo juiz, far-se-á a portas abertas [...]"
+            },
+            {
+                "question": "91. O serviço do júri é obrigatório, e o alistamento compreenderá os cidadãos maiores de:",
+                "options": {
+                    "A": "21 anos de notória idoneidade.",
+                    "B": "18 anos de notória idoneidade.",
+                    "C": "25 anos que saibam ler e escrever.",
+                    "D": "18 anos, com ensino médio completo.",
+                    "E": "21 anos, sem antecedentes criminais."
+                },
+                "answer": "B",
+                "justification": "A função de jurado é um serviço público obrigatório (múnus público) imposto aos cidadãos que preencham os requisitos legais, que são: ser maior de 18 anos e possuir notória idoneidade.",
+                "legal": "Art. 436 do CPP.",
+                "transcription": "Art. 436. O serviço do júri é obrigatório. O alistamento compreenderá os cidadãos maiores de 18 anos de notória idoneidade."
+            },
+            {
+                "question": "92. A recusa injustificada ao serviço do júri acarretará:",
+                "options": {
+                    "A": "processo por crime de desobediência.",
+                    "B": "suspensão dos direitos políticos.",
+                    "C": "multa no valor de 1 a 10 salários mínimos.",
+                    "D": "exclusão permanente de futuras listas de jurados.",
+                    "E": "prisão administrativa por até 5 dias."
+                },
+                "answer": "C",
+                "justification": "A recusa ao serviço do júri sem uma justificativa legalmente aceita é sancionada com uma multa, cujo valor varia de 1 a 10 salários mínimos, a ser fixada pelo juiz de acordo com a condição econômica do jurado.",
+                "legal": "Art. 436, § 2º, do CPP.",
+                "transcription": "Art. 436. [...] § 2º A recusa injustificada ao serviço do júri acarretará multa no valor de 1 a 10 salários mínimos, a critério do juiz, de acordo com a condição econômica do jurado."
+            },
+            {
+                "question": "93. Estão isentos do serviço do júri, entre outros:",
+                "options": {
+                    "A": "os professores da rede pública de ensino.",
+                    "B": "os médicos e enfermeiros.",
+                    "C": "os membros do Congresso Nacional, das Assembleias Legislativas e das Câmaras Municipais.",
+                    "D": "os advogados com mais de 10 anos de inscrição na OAB.",
+                    "E": "os cidadãos maiores de 60 anos, automaticamente."
+                },
+                "answer": "C",
+                "justification": "O Art. 437 do CPP lista as pessoas que, em razão de suas funções públicas, estão isentas do serviço do júri. Entre elas estão os membros do Poder Legislativo em todos os níveis (federal, estadual e municipal).",
+                "legal": "Art. 437, III, do CPP.",
+                "transcription": "Art. 437. Estão isentos do serviço do júri: [...] III - os membros do Congresso Nacional, das Assembleias Legislativas e das Câmaras Distrital e Municipais;"
+            },
+            {
+                "question": "94. A recusa ao serviço do júri fundada em convicção religiosa, filosófica ou política importará no dever de prestar serviço alternativo, sob pena de:",
+                "options": {
+                    "A": "multa diária até o cumprimento da obrigação.",
+                    "B": "processo por crime de responsabilidade.",
+                    "C": "suspensão dos direitos políticos.",
+                    "D": "perda do cargo ou função pública.",
+                    "E": "pagamento de fiança."
+                },
+                "answer": "C",
+                "justification": "A Constituição garante a liberdade de consciência e crença. Assim, a recusa ao serviço do júri por convicção religiosa, filosófica ou política é permitida, mas gera a obrigação de prestar um serviço alternativo. O descumprimento deste serviço alternativo é que acarreta a sanção de suspensão dos direitos políticos.",
+                "legal": "Art. 438 do CPP.",
+                "transcription": "Art. 438. A recusa ao serviço do júri fundada em convicção religiosa, filosófica ou política importará no dever de prestar serviço alternativo, sob pena de suspensão dos direitos políticos, enquanto não prestar o serviço imposto."
+            },
+            {
+                "question": "95. O exercício efetivo da função de jurado constituirá serviço público relevante e estabelecerá:",
+                "options": {
+                    "A": "direito a remuneração equivalente a um salário mínimo.",
+                    "B": "presunção de idoneidade moral.",
+                    "C": "isenção de imposto de renda no ano correspondente.",
+                    "D": "contagem de tempo de serviço em dobro para aposentadoria.",
+                    "E": "direito a férias anuais de 30 dias."
+                },
+                "answer": "B",
+                "justification": "A lei confere benefícios e reconhecimento àqueles que exercem a função de jurado. Entre eles, está o estabelecimento de uma presunção de idoneidade moral, que pode ser benéfica em outras esferas da vida civil.",
+                "legal": "Art. 439 do CPP.",
+                "transcription": "Art. 439. O exercício efetivo da função de jurado constituirá serviço público relevante e estabelecerá presunção de idoneidade moral."
+            },
+            {
+                "question": "96. Ao jurado que, sem causa legítima, deixar de comparecer no dia marcado para a sessão ou retirar-se antes de ser dispensado, será aplicada:",
+                "options": {
+                    "A": "a pena de suspensão dos direitos políticos.",
+                    "B": "multa de 1 a 10 salários mínimos.",
+                    "C": "a obrigação de prestar serviço comunitário.",
+                    "D": "a exclusão da lista de jurados por 5 anos.",
+                    "E": "a condução coercitiva para a próxima sessão."
+                },
+                "answer": "B",
+                "justification": "A ausência injustificada do jurado convocado é uma falta grave que prejudica a formação do Conselho de Sentença e o andamento dos trabalhos. A sanção prevista para essa conduta é a aplicação de uma multa de 1 a 10 salários mínimos.",
+                "legal": "Art. 442 do CPP.",
+                "transcription": "Art. 442. Ao jurado que, sem causa legítima, deixar de comparecer no dia marcado para a sessão ou retirar-se antes de ser dispensado pelo presidente será aplicada multa de 1 a 10 salários mínimos, a critério do juiz, de acordo com a sua condição econômica."
+            },
+            {
+                "question": "97. O Tribunal do Júri é composto por 1 juiz togado, seu presidente, e por 25 jurados que serão sorteados dentre os alistados, dos quais:",
+                "options": {
+                    "A": "5 constituirão o Conselho de Sentença.",
+                    "B": "7 constituirão o Conselho de Sentença.",
+                    "C": "9 constituirão o Conselho de Sentença.",
+                    "D": "12 constituirão o Conselho de Sentença.",
+                    "E": "15 constituirão o Conselho de Sentença."
+                },
+                "answer": "B",
+                "justification": "A composição do Tribunal do Júri para uma sessão de julgamento envolve dois números: 25 jurados sorteados dentre os alistados, que devem comparecer para a instalação dos trabalhos, e, dentre estes, 7 que são sorteados para formar o Conselho de Sentença, que efetivamente julgará o caso.",
+                "legal": "Art. 447 do CPP.",
+                "transcription": "Art. 447. O Tribunal do Júri é composto por 1 juiz togado, seu presidente e por 25 jurados que serão sorteados dentre os alistados, 7 dos quais constituirão o Conselho de Sentença em cada sessão de julgamento."
+            },
+            {
+                "question": "98. São impedidos de servir no mesmo Conselho de Sentença, entre outros:",
+                "options": {
+                    "A": "amigos íntimos.",
+                    "B": "inimigos capitais.",
+                    "C": "marido e mulher.",
+                    "D": "credor e devedor.",
+                    "E": "sócios em uma empresa."
+                },
+                "answer": "C",
+                "justification": "Para garantir a imparcialidade e a independência dos jurados, a lei estabelece casos de impedimento por parentesco ou relação próxima. A relação de casamento (marido e mulher) é uma das hipóteses que impede que ambos sirvam no mesmo Conselho de Sentença.",
+                "legal": "Art. 448, I, do CPP.",
+                "transcription": "Art. 448. São impedidos de servir no mesmo Conselho: I - marido e mulher;"
+            },
+            {
+                "question": "99. Não poderá servir o jurado que:",
+                "options": {
+                    "A": "for parente do advogado de defesa.",
+                    "B": "tiver manifestado prévia disposição para condenar ou absolver o acusado.",
+                    "C": "residir na mesma cidade que o réu.",
+                    "D": "tiver a mesma profissão que a vítima.",
+                    "E": "for filiado a partido político."
+                },
+                "answer": "B",
+                "justification": "A imparcialidade é requisito essencial da função de jurado. Portanto, a lei veda a participação daquele que já demonstrou ter uma opinião formada sobre o caso, seja para condenar ou para absolver o acusado, pois isso comprometeria a isenção do julgamento.",
+                "legal": "Art. 449, III, do CPP.",
+                "transcription": "Art. 449. Não poderá servir o jurado que: [...] III - tiver manifestado prévia disposição para condenar ou absolver o acusado."
+            },
+            {
+                "question": "100. Dos impedidos entre si por parentesco ou relação de convivência para servir no Conselho de Sentença, servirá o que:",
+                "options": {
+                    "A": "for mais velho.",
+                    "B": "tiver mais tempo de serviço como jurado.",
+                    "C": "for sorteado em primeiro lugar.",
+                    "D": "for indicado pelas partes.",
+                    "E": "for escolhido pelo juiz presidente."
+                },
+                "answer": "C",
+                "justification": "Quando dois jurados sorteados são impedidos de servir juntos por parentesco, a lei estabelece um critério objetivo para resolver o impasse: apenas o que foi sorteado em primeiro lugar permanecerá no Conselho de Sentença para aquele julgamento.",
+                "legal": "Art. 450 do CPP.",
+                "transcription": "Art. 450. Dos impedidos entre si por parentesco ou relação de convivência, servirá o que houver sido sorteado em 1º lugar."
+            }
+        ];
+
+        const quizContainer = document.getElementById('quiz-container');
+        const checkAnswersBtn = document.getElementById('check-answers-btn');
+        const scoreContainer = document.getElementById('score-container');
+
+        function buildQuiz() {
+            quizData.forEach((item, index) => {
+                const questionNumber = index + 51;
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'bg-white p-6 rounded-lg shadow-md question-card';
+                questionDiv.setAttribute('data-question-index', index);
+
+                let optionsHTML = '';
+                for (const key in item.options) {
+                    optionsHTML += `
+                        <label class="flex items-center space-x-3 p-3 rounded-md transition-colors duration-200 hover:bg-gray-100 cursor-pointer">
+                            <input type="radio" name="question${index}" value="${key}" class="form-radio h-5 w-5 text-blue-600 focus:ring-blue-500">
+                            <span class="text-gray-700"><strong class="font-semibold">${key})</strong> ${item.options[key]}</span>
+                        </label>
+                    `;
+                }
+
+                questionDiv.innerHTML = `
+                    <h2 class="text-lg font-semibold text-gray-900 mb-4">${item.question}</h2>
+                    <div class="space-y-2 options-container">
+                        ${optionsHTML}
+                    </div>
+                    <div class="mt-4">
+                        <button class="toggle-justification-btn text-sm font-semibold text-blue-600 hover:text-blue-800">Mostrar Justificativa</button>
+                    </div>
+                    <div class="justificativa mt-4 p-4 bg-blue-50 border-l-4 border-blue-400 rounded-r-lg">
+                        <p class="font-bold text-gray-800">Justificativa:</p>
+                        <p class="text-gray-700">${item.justification}</p>
+                        <p class="mt-2 font-semibold text-gray-600 text-sm">Fundamentação Legal: <span class="font-normal">${item.legal}</span></p>
+                        <blockquote class="mt-2 pl-3 border-l-2 border-gray-300 text-sm text-gray-600 italic">
+                            "${item.transcription}"
+                        </blockquote>
+                    </div>
+                `;
+                quizContainer.appendChild(questionDiv);
+            });
+        }
+        
+        function setupEventListeners() {
+             quizContainer.addEventListener('click', function(event) {
+                if (event.target.classList.contains('toggle-justification-btn')) {
+                    const justificationDiv = event.target.parentElement.nextElementSibling;
+                    const isVisible = justificationDiv.style.display === 'block';
+                    justificationDiv.style.display = isVisible ? 'none' : 'block';
+                    event.target.textContent = isVisible ? 'Mostrar Justificativa' : 'Ocultar Justificativa';
+                }
+            });
+
+            checkAnswersBtn.addEventListener('click', function() {
+                let score = 0;
+                const questionCards = document.querySelectorAll('.question-card');
+
+                questionCards.forEach((card, index) => {
+                    card.classList.remove('correct', 'incorrect', 'unanswered');
+                    const questionIndex = parseInt(card.getAttribute('data-question-index'));
+                    const correctAnswer = quizData[questionIndex].answer;
+                    
+                    const selectedOption = card.querySelector(`input[name="question${questionIndex}"]:checked`);
+
+                    if (selectedOption) {
+                        if (selectedOption.value === correctAnswer) {
+                            score++;
+                            card.classList.add('correct');
+                        } else {
+                            card.classList.add('incorrect');
+                        }
+                    } else {
+                        card.classList.add('unanswered');
+                    }
+                });
+
+                scoreContainer.innerHTML = `Sua pontuação: <span class="text-blue-600">${score}</span> de ${quizData.length} corretas.`;
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            });
+        }
+        
+        // Initialize the quiz
+        buildQuiz();
+        setupEventListeners();
+
+    </script>
+</body>
+</html>
